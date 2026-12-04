@@ -8,19 +8,19 @@ cd "$(dirname "$0")/.."
 compose=(docker compose -f docker-compose.yml -f docker-compose.datanodes.yml)
 allProfiles=(--profile full --profile dn2 --profile dn3)
 
-echo "=== Contenedores del proyecto 'bigdata' ==="
+printf '\033[1;31m# docker compose ps\033[0m\n'
 "${compose[@]}" "${allProfiles[@]}" ps
 
 echo ""
-echo "=== DataNodes activos (HDFS) ==="
+printf '\033[1;31m# (namenode) hdfs dfsadmin -report\033[0m\n'
 "${compose[@]}" exec -T namenode bash -lc "hdfs dfsadmin -report 2>/dev/null | grep -E 'Live datanodes|Datanode Uuid|Name:'" 2>/dev/null
 
 echo ""
-echo "=== Nodos de computo (YARN) ==="
+printf '\033[1;31m# (yarnmaster) yarn node -list\033[0m\n'
 "${compose[@]}" exec -T yarnmaster bash -lc "yarn node -list 2>/dev/null" 2>/dev/null
 
 echo ""
-echo "=== Memoria y CPU por contenedor (docker stats) ==="
+printf '\033[1;31m# docker stats\033[0m\n'
 names="$("${compose[@]}" "${allProfiles[@]}" ps --format '{{.Name}}' 2>/dev/null | tr '\n' ' ')"
 if [ -n "${names// /}" ]; then
   # shellcheck disable=SC2086

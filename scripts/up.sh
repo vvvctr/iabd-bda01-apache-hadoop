@@ -40,8 +40,8 @@ profiles=()
 [ "$datanodes" -ge 3 ] && profiles+=(--profile dn3)
 [ "$full" = "1" ]      && profiles+=(--profile full)
 
-mode="ligera"; [ "$full" = "1" ] && mode="completa (Hive + MySQL + Flume)"
-echo "==> Levantando entorno ${mode} con ${datanodes} DataNode(s)"
+mode="light mode"; [ "$full" = "1" ] && mode="full mode (Hive + MySQL + Flume)"
+printf '\033[1;31m# docker compose up (%s) (%s datanode(s))\033[0m\n' "$mode" "$datanodes"
 
 "${compose[@]}" "${profiles[@]}" up -d --wait --wait-timeout 900
 
